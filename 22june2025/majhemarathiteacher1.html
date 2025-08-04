@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Majhe Marathi Teacher</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e3f9e5;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #5aa469;
+      padding: 2rem;
+      text-align: center;
+      color: white;
+    }
+
+    nav {
+      background-color: #b5e7b9;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      background-color: #66bb6a;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .content {
+      padding: 2rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .section {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2, h3 {
+      color: #388e3c;
+    }
+
+    textarea, input[type="text"], input[type="file"] {
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      display: block;
+    }
+
+    button {
+      margin-top: 0.5rem;
+      background-color: #66bb6a;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .entry {
+      background: #f1fff3;
+      border-left: 4px solid #4caf50;
+      padding: 0.5rem 1rem;
+      margin-top: 0.5rem;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .entry time {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .entry button {
+      background-color: #f44336;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .audio-list audio {
+      margin-top: 0.5rem;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Majhe Marathi Teacher</h1>
+    <p>Hellooooo Mr. Pratham, Me Naina aahe. Tu kasa ahees? Ig issey aagey m marathi seekh hi nai paaugi. So, Here's this section jaha par aap humari help krege by being Majhe Marathi Teacher. Sbse jaroori baat ek ek baar boldo nakko bhagu mg?? hehehe yeh acha lgta tumhare marathi accent mein.</p>
+  </header>
+
+  <nav>
+    <a href="index1.html">Home</a>
+    <a href="missingme1.html">Missing me?</a>
+    <a href="moments1.html">Our Moments</a>
+    <a href="prankcollection1.html">Pratham's Prank Collection</a>
+    <a href="confessions1.html">Confessions</a>
+    <a href="others1.html">Other</a>
+  </nav>
+
+  <div class="content">
+    <div class="section">
+      <h3>Marathi Notes</h3>
+      <p>Not Daily, but whenever you gonna visit this site (i feel aaj k baad khologey hi nai) but jb bhi yeh site khologey toh write a new marathi word jo abhi tak tumne mujhe nahi sikhaya hai. okies??? plus uska use bhi heheh uk na how curious I'm when i try to learn something new.</p>
+      <input type="text" id="marathiWord" placeholder="New word..."/>
+      <textarea id="marathiUse" placeholder="Use it in a sentence..."></textarea>
+      <button onclick="addNote()">Add Note</button>
+      <div id="notesList"></div>
+    </div>
+
+    <div class="section">
+      <h3>Homework</h3>
+      <p> Yaha You can give me homework, then mera telegram pr oral test le lena, after all tumhe majhe marathi teacher bol hi dia h toh Teacher wali feel bhi aani chahiye? hna? haan.</p>
+      <textarea id="homeworkInput" placeholder="Give me Marathi homework here..."></textarea>
+      <button onclick="addHomework()">Homework Sir?</button>
+      <div id="homeworkList"></div>
+    </div>
+
+    <div class="section">
+      <h3>Marathi Talks</h3>
+      <p>Sirf likhne se toh mujhe marathi kabhi nahi aayegi so, Mr. Pratham you can add yaha pr tumhare ghrki marathi talks, heheh mujhe smjh toh aata nhi h but still mujhe sunke mja aata h. Kbhi timepass na hora ho toh idhr ek-do records toh daal hi skte h.</p>
+      <input type="file" accept="audio/*" />
+      <button onclick="startRecording()">Start Recording</button>
+      <button onclick="stopRecording()">Stop & Save</button>
+      <div class="audio-list" id="recordingsList"></div>
+    </div>
+  </div>
+
+  <script>
+    // NOTES
+    const notesList = document.getElementById("notesList");
+    const homeworkList = document.getElementById("homeworkList");
+
+    function formatTime() {
+      const now = new Date();
+      return `${now.toLocaleDateString()} ${now.toLocaleTimeString()}`;
+    }
+
+    function addNote() {
+      const word = document.getElementById("marathiWord").value;
+      const use = document.getElementById("marathiUse").value;
+      if (!word || !use) return;
+
+      const entry = { word, use, time: formatTime() };
+      const notes = JSON.parse(localStorage.getItem("marathiNotes") || "[]");
+      notes.push(entry);
+      localStorage.setItem("marathiNotes", JSON.stringify(notes));
+      renderNotes();
+    }
+
+    function deleteNote(index) {
+      const notes = JSON.parse(localStorage.getItem("marathiNotes"));
+      notes.splice(index, 1);
+      localStorage.setItem("marathiNotes", JSON.stringify(notes));
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const notes = JSON.parse(localStorage.getItem("marathiNotes") || "[]");
+      notesList.innerHTML = notes.map((n, i) => `
+        <div class="entry">
+          <div>
+            <strong>${n.word}</strong>: ${n.use}
+            <div><time>${n.time}</time></div>
+          </div>
+          <button onclick="deleteNote(${i})">X</button>
+        </div>
+      `).join('');
+    }
+
+    // HOMEWORK
+    function addHomework() {
+      const hw = document.getElementById("homeworkInput").value;
+      if (!hw) return;
+
+      const entry = { hw, time: formatTime() };
+      const hws = JSON.parse(localStorage.getItem("homeworks") || "[]");
+      hws.push(entry);
+      localStorage.setItem("homeworks", JSON.stringify(hws));
+      renderHomework();
+    }
+
+    function deleteHomework(index) {
+      const hws = JSON.parse(localStorage.getItem("homeworks"));
+      hws.splice(index, 1);
+      localStorage.setItem("homeworks", JSON.stringify(hws));
+      renderHomework();
+    }
+
+    function renderHomework() {
+      const hws = JSON.parse(localStorage.getItem("homeworks") || "[]");
+      homeworkList.innerHTML = hws.map((h, i) => `
+        <div class="entry">
+          <div>
+            ${h.hw}
+            <div><time>${h.time}</time></div>
+          </div>
+          <button onclick="deleteHomework(${i})">X</button>
+        </div>
+      `).join('');
+    }
+
+    renderNotes();
+    renderHomework();
+
+    // AUDIO RECORDING
+    let mediaRecorder;
+    let audioChunks = [];
+
+    function startRecording() {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.start();
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = event => {
+          audioChunks.push(event.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/mp3' });
+          const audioURL = URL.createObjectURL(blob);
+          const audio = document.createElement('audio');
+          audio.controls = true;
+          audio.src = audioURL;
+
+          const container = document.createElement('div');
+          container.innerHTML = `<time>${formatTime()}</time>`;
+          container.appendChild(audio);
+          document.getElementById('recordingsList').appendChild(container);
+        };
+      });
+    }
+
+    function stopRecording() {
+      mediaRecorder.stop();
+    }
+  </script>
+</body>
+</html>

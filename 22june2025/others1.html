@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Other</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(to right, #e6f9ec, #d0f0e0);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #a2e3c4;
+      text-align: center;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #034d3a;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .section {
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .section:hover {
+      transform: scale(1.02);
+    }
+
+    .section h2 {
+      color: #017c61;
+      margin-bottom: 1rem;
+    }
+
+    textarea, input, select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    nav {
+      background-color: #b5e7b9;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      background-color: #66bb6a;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    button {
+      background-color: #55b78a;
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .entry {
+      margin-top: 1rem;
+      background: #e0f5ea;
+      padding: 0.8rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    .timestamp {
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      background: #ff5c5c;
+      border: none;
+      color: white;
+      padding: 3px 7px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .quiz-block {
+      margin-bottom: 1.2rem;
+    }
+
+    .quiz-block label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Other:Keep Our Vibe Alive 💚</h1>
+  <p>Idhr mene kuch kuch toh krne ki koshish ki h, Toh yeh kuch kuch aapko kaisa lga jaroor btaiyega hehhe.</p>
+</header>
+
+<nav>
+    <a href="index1.html">Home</a>
+    <a href="moments1.html">Our moments</a>
+    <a href="majhemarathiteacher1.html">Majhe Marathi teacher</a>
+    <a href="prankcollection1.html">Pratham's prank collection</a>
+    <a href="confessions1.html">Confessions</a>
+  </nav>
+
+<div class="content">
+  <!-- KNOW ME QUIZ -->
+  <div class="section">
+    <h2>How Much You Know Me? 🤔</h2>
+
+    <div class="quiz-block">
+      <strong>1. Kya Naina achi hai?</strong><br>
+      <label><input type="radio" name="q1" value="Yes naina achi h"> Yes naina achi h</label>
+      <label><input type="radio" name="q1" value="naina bht achi h"> naina bht achi h</label>
+      <label><input type="radio" name="q1" value="naina achi achi h"> naina achi achi h</label>
+      <label><input type="radio" name="q1" value="naina achi bchi h"> naina achi bchi h</label>
+    </div>
+
+    <div class="quiz-block">
+      <strong>2. Kya Naina Dumb h?</strong><br>
+      <label><input type="radio" name="q2" value="ofc dumb h"> ofc dumb h</label>
+      <label><input type="radio" name="q2" value="nhi dumb nhi h bht dumb h"> nhi dumb nhi h bht dumb h</label>
+      <label><input type="radio" name="q2" value="naina jii dumb h"> naina jii dumb h</label>
+      <label><input type="radio" name="q2" value="Bilkul nhiii"> Bilkul nhiii</label>
+    </div>
+
+    <div class="quiz-block">
+      <strong>3. Did you like this Monday surprise hehehe?</strong><br>
+      <label><input type="radio" name="q3" value="bilkul nhi bekaar, ek dum wahiyaat"> bilkul nhi bekaar, ek dum wahiyaat</label>
+      <label><input type="radio" name="q3" value="bht bht acha"> bht bht acha</label>
+      <label><input type="radio" name="q3" value="feel aagyi ksm se itna acha"> feel aagyi ksm se itna acha</label>
+      <label><input type="radio" name="q3" value="thik hi tha u can make it better"> thik hi tha u can make it better</label>
+    </div>
+
+    <button onclick="saveQuizAnswers()">Lock Answers</button>
+    <div id="quiz-box"></div>
+  </div>
+
+  <!-- MOVIE SUGGESTIONS -->
+  <div class="section">
+    <h2>Feedback Here!</h2>
+    <textarea id="movie-suggest" placeholder="Idhr jo tumhara man woh likhdo aise hi mje mje mein bna dia h mene hehehehe."></textarea>
+    <button onclick="saveEntry('movie-suggest', 'movie-box')">Save</button>
+    <div id="movie-box"></div>
+  </div>
+</div>
+
+<script>
+  window.onload = function () {
+    loadEntries('movie-box');
+    loadQuizDisplay();
+  };
+
+  function saveEntry(inputId, boxId) {
+    const input = document.getElementById(inputId);
+    const text = input.value.trim();
+    if (!text) return;
+
+    const timestamp = new Date().toLocaleString();
+    const entry = { text, time: timestamp };
+    let entries = JSON.parse(localStorage.getItem(boxId)) || [];
+    entries.push(entry);
+    localStorage.setItem(boxId, JSON.stringify(entries));
+    input.value = '';
+    displayEntries(boxId);
+  }
+
+  function displayEntries(boxId) {
+    const container = document.getElementById(boxId);
+    container.innerHTML = '';
+    const entries = JSON.parse(localStorage.getItem(boxId)) || [];
+
+    entries.forEach((entry, index) => {
+      const div = document.createElement('div');
+      div.className = 'entry';
+      div.innerHTML = `
+        ${entry.text}
+        <div class="timestamp">${entry.time}</div>
+        <button class="delete-btn" onclick="deleteEntry('${boxId}', ${index})">x</button>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function deleteEntry(boxId, index) {
+    const entries = JSON.parse(localStorage.getItem(boxId)) || [];
+    entries.splice(index, 1);
+    localStorage.setItem(boxId, JSON.stringify(entries));
+    displayEntries(boxId);
+  }
+
+  function saveQuizAnswers() {
+    const answers = {
+      q1: document.querySelector('input[name="q1"]:checked')?.value || '',
+      q2: document.querySelector('input[name="q2"]:checked')?.value || '',
+      q3: document.querySelector('input[name="q3"]:checked')?.value || '',
+      time: new Date().toLocaleString()
+    };
+
+    if (!answers.q1 && !answers.q2 && !answers.q3) return;
+
+    let saved = JSON.parse(localStorage.getItem('quiz-answers')) || [];
+    saved.push(answers);
+    localStorage.setItem('quiz-answers', JSON.stringify(saved));
+    loadQuizDisplay();
+  }
+
+  function loadQuizDisplay() {
+    const container = document.getElementById('quiz-box');
+    container.innerHTML = '';
+    const data = JSON.parse(localStorage.getItem('quiz-answers')) || [];
+
+    data.forEach((entry, index) => {
+      const div = document.createElement('div');
+      div.className = 'entry';
+      div.innerHTML = `
+        <strong>Q1:</strong> ${entry.q1 || 'Skipped'}<br>
+        <strong>Q2:</strong> ${entry.q2 || 'Skipped'}<br>
+        <strong>Q3:</strong> ${entry.q3 || 'Skipped'}
+        <div class="timestamp">${entry.time}</div>
+        <button class="delete-btn" onclick="deleteQuizEntry(${index})">x</button>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function deleteQuizEntry(index) {
+    let saved = JSON.parse(localStorage.getItem('quiz-answers')) || [];
+    saved.splice(index, 1);
+    localStorage.setItem('quiz-answers', JSON.stringify(saved));
+    loadQuizDisplay();
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+td{
+    border: 2px solid white;
+}
+body{
+    background-color: red;
+}
+h1{
+    color: yellow;
+}
+th{
+    border: 2px solid black; 
+}

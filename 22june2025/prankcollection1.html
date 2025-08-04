@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pratham's Prank Collection</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #887c97;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(to right, #7a19aa, #420983);
+      padding: 2rem;
+      text-align: center;
+      color: white;
+      box-shadow: 0 2px 8px rgba(156, 78, 78, 0.2);
+    }
+
+    nav {
+      background-color: #fcf9ff;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      background-color: #590374;
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .content {
+      padding: 2rem;
+    }
+
+    .prank-list {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      color: #48024d;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    li {
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    .image-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .memory-image {
+      width: 250px;
+      height: 250px;
+      border-radius: 20px;
+      cursor: pointer;
+      object-fit: cover;
+      border: 2px solid #a36ae4;
+      box-shadow: 0 4px 16px rgba(163, 106, 228, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .memory-image:hover {
+      transform: scale(1.03);
+    }
+
+    /* Slideshow Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 99;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #806f6f;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      font-size: 40px;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pratham's Prank Collection</h1>
+  </header>
+
+  <nav>
+    <a href="index1.html">Home</a>
+    <a href="missingme1.html">Missing me?</a>
+    <a href="moments1.html">Our Moments</a>
+    <a href="majhemarathiteacher1.html">Majhe Marathi Teacher</a>
+    <a href="confessions1.html">Confessions</a>
+    <a href="other1.html">Other</a>
+  </nav>
+
+  <div class="content">
+    <div class="prank-list">
+      <h2>Funny Prank Snippets</h2>
+      <ul>
+        <div>
+          <strong>Prank 1:</strong> 
+          <ul>
+            <li>
+              28 July 2025: Day when you got me fuckin scared for the very first time. Ksm se bhyii ek min or yeh prank hota toh m Vivekphobic bn jaati hehehehe.
+              <div class="image-container">
+                <img src="P1.jpg" class="memory-image" onclick="openModal(this.src)">
+                <img src="p2.jpg" class="memory-image" onclick="openModal(this.src)">
+                <img src="p3.jpg" class="memory-image" onclick="openModal(this.src)">
+                <img src="p4.jpg" class="memory-image" onclick="openModal(this.src)">
+                <img src="p5.jpg" class="memory-image" onclick="openModal(this.src)">
+                <img src="p6.jpg" class="memory-image" onclick="openModal(this.src)">
+                <img src="p7.jpg" class="memory-image" onclick="openModal(this.src)">
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <strong>Prank 2:</strong> 
+          <li>
+            29 July 2025: Day when you become novelist "Drax Zackfron" and fooled me. Batameez khi ke.
+            <div class="image-container">
+              <img src="pp1.jpg" class="memory-image" onclick="openModal(this.src)">
+              <img src="pp2.jpg" class="memory-image" onclick="openModal(this.src)">
+            </div>
+          </li>
+        </div>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Slideshow Modal -->
+  <div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <script>
+    function openModal(src) {
+      document.getElementById('imageModal').style.display = 'flex';
+      document.getElementById('modalImage').src = src;
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

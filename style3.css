@@ -1,0 +1,17 @@
+body{
+ background-color: black;
+ color: white;
+}
+h1{
+    color: aqua;
+}
+h2{
+    color: yellow
+}
+p{
+    background-color: cyan;
+    color: white
+}
+span{
+    background-color:indigo;
+}

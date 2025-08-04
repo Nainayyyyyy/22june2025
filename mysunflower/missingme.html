@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Missing Me?</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #fff0f5, #ffe0e2);
+      color: #333;
+      padding: 2rem;
+    }
+
+    header {
+      background-color: #ffb6b9;
+      padding: 2rem;
+      text-align: center;
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #fff;
+    }
+
+    nav {
+      background-color: #ffe0e2;
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-radius: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      background-color: #f97f88;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #ff525e;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .section {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border: 3px solid #f97f88;
+      transition: transform 0.3s ease;
+    }
+
+    .section:hover {
+      transform: scale(1.01);
+    }
+
+    .section h2 {
+      color: #d64550;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    .section-content {
+      display: none;
+      padding-top: 1rem;
+    }
+
+    button {
+      background-color: #ff8fa3;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    textarea {
+      width: 100%;
+      border-radius: 10px;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      margin-top: 0.5rem;
+    }
+
+    audio {
+      margin-top: 1rem;
+      border: 2px solid rgb(245, 172, 172);
+      border-radius: 2rem;
+      display: block;
+    }
+
+    h4 {
+      color: rgb(255, 0, 85);
+      margin-top: 0.5rem;
+    }
+
+    p {
+      font-family: 'Times New Roman', Times, serif;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Missing Me?</h1>
+  </header>
+
+  <nav>
+    <a href="index1.html">Home</a>
+    <a href="moments1.html">Our moments</a>
+    <a href="majhemarathiteacher1.html">Majhe Marathi teacher</a>
+    <a href="prankcollection1.html">Pratham's prank collection</a>
+    <a href="confessions1.html">Confessions</a>
+    <a href="others1.html">Other</a>
+  </nav>
+
+  <div class="grid">
+    <!-- Section 1 -->
+    <div class="section">
+      <h2 onclick="toggleSection(this)">Welcome Mr. Pratham</h2>
+      <div class="section-content">
+        <p>Barobar Bolis?? Mujhe miss krte krte yaha tak aagye hehe. I knew it!</p>
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section">
+      <h2 onclick="toggleSection(this)">Our Song Covers</h2>
+      <div class="section-content">
+        <p>You're "THE ONLY SINGER I OWN".</p>
+        <audio src="timeless.ogg" controls></audio>
+        <h4>This is one of my favourites.</h4>
+        <audio src="naina.ogg" controls></audio>
+        <h4>Naina da kya hi kehna...</h4>
+        <audio src="jeene lagaaa hoon.ogg" controls></audio>
+        <h4>Jeene lagaa hoon cover – priceless!</h4>
+      </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section">
+      <h2 onclick="toggleSection(this)">Discord Airhorn</h2>
+      <div class="section-content">
+        <p>How you used to honk and annoy me on Discord 😤</p>
+        <button onclick="handleHonk()">Honk</button>
+        <audio id="honk" src="honk.ogg"></audio>
+        <audio id="response1" src="response1.ogg"></audio>
+        <audio id="response2" src="response2.ogg"></audio>
+        <audio id="response3" src="response3.ogg"></audio>
+        <audio id="response4" src="response4.ogg"></audio>
+      </div>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="section">
+      <h2 onclick="toggleSection(this)">Secret Message 📞</h2>
+      <div class="section-content">
+        <p>If you miss me too much, call <strong>8826540833</strong> (unless I’m in class 😛).</p>
+        <button onclick="window.location.href='tel:8826540833'">Call Now</button>
+      </div>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="section">
+      <h2 onclick="toggleSection(this)">Request Your Song</h2>
+      <div class="section-content">
+        <p>Drop your request and I’ll try to cover it for you 🎤</p>
+        <textarea placeholder="Which song you want in my voice?"></textarea>
+        <button>Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSection(element) {
+      const content = element.nextElementSibling;
+      content.style.display = content.style.display === "block" ? "none" : "block";
+    }
+
+    let honkCount = 0;
+    function handleHonk() {
+      const honk = document.getElementById("honk");
+      const responses = [
+        document.getElementById("response1"),
+        document.getElementById("response2"),
+        document.getElementById("response3"),
+        document.getElementById("response4")
+      ];
+
+      responses.forEach(r => {
+        r.pause();
+        r.currentTime = 0;
+      });
+
+      honk.pause();
+      honk.currentTime = 0;
+      honk.play();
+
+      honk.onended = () => {
+        if (honkCount < responses.length) {
+          responses[honkCount].play();
+          honkCount++;
+        } else {
+          honkCount = 0;
+        }
+      };
+    }
+  </script>
+</body>
+</html>

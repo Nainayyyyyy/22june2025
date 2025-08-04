@@ -1,0 +1,238 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missing Me?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #fff0f5, #ffe0e2);
+      color: #333;
+    }
+
+    header {
+      background-color: #ffb6b9;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      color: #fff;
+    }
+
+    nav {
+      background-color: #ffe0e2;
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      background-color: #f97f88;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #ff525e;
+    }
+
+    .content {
+      padding: 2rem;
+    }
+
+    .section {
+      margin-bottom: 2rem;
+      background: #ffffffcc;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #f97f88;
+      position: relative;
+    }
+
+    .section h2 {
+      margin-bottom: 1rem;
+      color: #d64550;
+    }
+
+    .section img.gif {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 80px;
+      height: auto;
+    }
+
+    button {
+      background-color: #ff8fa3;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    input, textarea {
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    audio {
+      display: inline-block;
+      margin-top: 2rem;
+      border: 2px solid #c084fc;
+      text-align: center;
+      border-radius: 2rem;
+      border-color: rgb(245, 172, 172);
+      border-style:outset
+    }
+
+    h4{
+        color: rgb(255, 0, 85)
+    }
+
+    p{
+        font-family: 'Times New Roman', Times, serif;
+        text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Missing Me?</h1>
+  </header>
+
+  <nav>
+    <a href="index1.html">Home</a>
+    <a href="moments1.html">Our moments</a>
+    <a href="majhemarathiteacher1.html">Majhe Marathi teacher</a>
+    <a href="prankcollection1.html">Pratham's prank collection</a>
+    <a href="confessions1.html">Confessions</a>
+    <a href="others1.html">Other</a>
+  </nav>
+
+   <div class="section">
+    <h3>Welcome Mr. Pratham. Aagye na mujhe miss krte huwe yaha Tak hehehe. Barobar Bolis??</h3>
+  </div>
+  
+ <div class="section">
+    <h2>Our Song Covers</h2>
+    <p>Here are some of our first song covers. I literally listen to them 10–15 times a week. You're "THE ONLY SINGER I OWN".</p>
+
+    <audio src="timeless.ogg" controls preload="none"></audio>
+    <h4>This is one of my favourites. Best of all hehehe.</h4>
+
+    <audio src="naina.ogg" controls preload="none"></audio>
+    <h4>Remember "Naina da kya hi kehna"? But Pratham Paaji tussii punjabi v vadiya gaan de ho. hehe.</h4>
+
+    <audio src="jeene lagaaa hoon.ogg" controls preload="none"></audio>
+    <h4>Best ever cover of "Jeene lagaa hoon". After meri bht dino ki tapasya ke baad mila yeh.</h4>
+  </div>
+
+  <div class="section">
+    <h2>Discord Airhorn</h2>
+    <p>Ik you will gonna miss, ki kaise tum mujhe discord pr horn sound bjake pareshaan kia krte the.</p>
+    <button onclick="handleHonk()">Honk</button>
+
+    <!-- Honk and Response Audios -->
+    <audio id="honk" src="honk.ogg"></audio>
+    <audio id="response1" src="response1.ogg"></audio>
+    <audio id="response2" src="response2.ogg"></audio>
+    <audio id="response3" src="response3.ogg"></audio>
+    <audio id="response4" src="response4.ogg"></audio>
+  </div>
+
+  <script>
+    let honkCount = 0;
+
+    function handleHonk() {
+      const honk = document.getElementById("honk");
+      const responses = [
+        document.getElementById("response1"),
+        document.getElementById("response2"),
+        document.getElementById("response3"),
+        document.getElementById("response4")
+      ];
+
+      // Pause all responses to prevent overlap
+      responses.forEach(r => {
+        r.pause();
+        r.currentTime = 0;
+      });
+
+      // Play honk
+      honk.pause();
+      honk.currentTime = 0;
+      honk.play();
+
+      // After honk finishes, play corresponding response
+      honk.onended = () => {
+        if (honkCount < responses.length) {
+          responses[honkCount].play();
+          honkCount++;
+        } else {
+          honkCount = 0; // Reset after 4th honk
+        }
+      };
+    }
+  </script>
+
+    </div>
+
+    <div class="section">
+      <h2>Secret Message 📞</h2>
+      <p>If someday you will miss me so badly mtlb ek dum gnde wala toh, dial <strong>8826540833</strong> asap Mr. Pratham. I’ll definitely try to pick it up — If I'm not in any lecture hehe. Baki nhi pick kr paayi toh definitely i will message you. Deal? </p>
+      <button onclick="window.location.href='tel:8826540833'">Call Now</button>
+    </div>
+
+    <div class="section">
+      <h2>Request Your Song </h2>
+      <p>Put in any request here and I'll try to make a cover for you in my voice hehehe.</p>
+      <textarea placeholder="Which song you want in my voice?"></textarea>
+      <button>Submit</button>
+    </div>
+  </div>
+
+  <script>
+    let hornPlays = 0;
+    function playHorn() {
+      const horn = document.getElementById('hornSound');
+      const response = document.getElementById('responseSound');
+      horn.play();
+      hornPlays++;
+      if (hornPlays === 3) {
+        setTimeout(() => {
+          response.play();
+        }, 1000);
+        hornPlays = 0;
+      }
+    }
+  </script>
+</body>
+</html>
+
